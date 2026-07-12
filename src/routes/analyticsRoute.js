@@ -12,7 +12,7 @@ const {
 router.get(
     "/dashboard",
     protect,
-    authorize("admin"),
+    authorize("admin" , "technician"),
     dashboard
 );
 

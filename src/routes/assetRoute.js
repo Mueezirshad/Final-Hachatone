@@ -26,6 +26,8 @@ router.get("/", protect, getAssets);
 
 router.get("/:id", protect, getAsset);
 
+router.post("/", protect, authorize("admin"), upload.single("image"), createAsset);
+
 router.put("/:id", protect, authorize("admin"), updateAsset);
 
 router.delete("/:id", protect, authorize("admin"), deleteAsset);
